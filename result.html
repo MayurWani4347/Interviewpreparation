@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Result</title>
+    <link rel="stylesheet" href="result.css">
+</head>
+<body>
+
+<div class="result-container">
+
+    <h1 class="title">Your Test Result</h1>
+
+    <div class="score-box">
+        <h2 id="result"></h2>
+    </div>
+
+    <div id="details" class="details-area"></div>
+
+    <button class="home-btn" onclick="window.location.href='index.html'">
+        Go Home
+    </button>
+
+</div>
+
+<script>
+
+const score = localStorage.getItem("score");
+const total = localStorage.getItem("total");
+const results = JSON.parse(localStorage.getItem("results")) || [];
+
+document.getElementById("result").innerText =
+    "You scored " + score + " out of " + total;
+
+const detailsDiv = document.getElementById("details");
+
+results.forEach((item, index) => {
+
+    const div = document.createElement("div");
+
+    div.className = item.isCorrect ? "correct" : "wrong";
+
+    div.innerHTML = `
+        <h3>Q${index + 1}: ${item.question}</h3>
+        <p><strong>Your Answer:</strong> ${item.selected || "Not Attempted"}</p>
+        <p><strong>Correct Answer:</strong> ${item.correct}</p>
+        <p class="status">
+            ${item.isCorrect ? "✅ Correct" : "❌ Wrong"}
+        </p>
+    `;
+
+    detailsDiv.appendChild(div);
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interview Practice Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Hero Section -->
+<header class="hero">
+    <h1>Interview Portal for Practice</h1>
+    <p class="subtitle">
+        Prepare Smart • Practice Daily • Get Placed Successfully 🚀
+    </p>
+</header>
+
+<!-- Section Cards -->
+<section class="container">
+
+    <h2 class="section-title">Choose Your Interview Round</h2>
+
+    <div class="card-container">
+        <div class="card" onclick="startTest('aptitude')">
+            <h2>Aptitude Round</h2>
+            <p>Logical reasoning & quantitative questions</p>
+        </div>
+
+        <div class="card" onclick="startTest('technical')">
+            <h2>Technical Round</h2>
+            <p>C, HTML, CSS, JavaScript questions</p>
+        </div>
+
+        <div class="card" onclick="startTest('hr')">
+            <h2>HR Round</h2>
+            <p>Behavioral & personality questions</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- College Image Section -->
+<section class="college-section">
+    <h2>Built for Engineering Students</h2>
+    <img src="https://content3.jdmagicbox.com/v2/comp/shirdi/w4/9999px241.x241.101018171104.m3w4/catalogue/pravara-rural-education-society-pravaranagar-shirdi-educational-institutions-LiVnezPMP4.jpg" alt="College Image">
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 Interview Practice Portal | Designed by Team</p>
+</footer>
+
+<script>
+function startTest(type){
+    localStorage.setItem("testType", type);
+    window.location.href = "test.html";
+}
+</script>
+
+</body>
+</html>
